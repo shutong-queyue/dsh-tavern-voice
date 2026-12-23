@@ -1,0 +1,37 @@
+{
+  "name": "dsh-tavern-voice",
+  "version": "2.6.14",
+  "private": true,
+  "type": "module",
+  "title": "配音",
+  "description": "给 Tavern 加一个配音渠道：本地 audio.cpp 或任何 OpenAI 兼容的 /v1/audio/speech。角色素材里配好每个角色的声音，正文台词逐句朗读。不装视觉小说也能单独用。",
+  "keywords": [
+    "tavern",
+    "tts",
+    "配音",
+    "语音合成",
+    "音色克隆"
+  ],
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-tavern-plugin"
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shutong-queyue/dsh-tavern-voice.git"
+  },
+  "homepage": "https://github.com/shutong-queyue/dsh-tavern-voice#readme",
+  "bugs": {
+    "url": "https://github.com/shutong-queyue/dsh-tavern-voice/issues"
+  },
+  "author": "shutong-queyue"
+}
