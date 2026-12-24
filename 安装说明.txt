@@ -1,0 +1,60 @@
+酒馆配音 dsh-tavern-voice　安装说明
+版本 2.6.15　·　2026-12-24
+────────────────────────────────────────────
+
+一、这是个什么
+  给 DSH Tavern 加一个配音渠道：本地 audio.cpp，或任何 OpenAI 兼容的 /v1/audio/speech。
+  每个角色一个声音，正文台词逐句朗读（可选连旁白一起念）。不装视觉小说也能单独用。
+
+二、装（两种方式，任选一种）
+  A. 从 GitHub 装（推荐，以后能一键更新）
+     设置 → DSH Tavern → 插件 → 粘贴仓库地址：
+       https://github.com/shutong-queyue/dsh-tavern-voice
+     装完完全退出 DSH 重开。以后同一页提示新版本，点「更新」即可（只换代码，不动数据）。
+  B. 手动放文件夹 / 上传 ZIP
+     1. 把整个 dsh-tavern-voice 文件夹，放进：
+          C:\Users\<你的用户名>\.dsh\profile-data\tavern\data\plugins\
+        放完应该是：
+          ...\plugins\dsh-tavern-voice\index.mjs
+          ...\plugins\dsh-tavern-voice\client.js
+          ...\plugins\dsh-tavern-voice\package.json
+        ※ 文件夹名字必须是 dsh-tavern-voice，别改名。
+        ※ 如果 plugins 目录不存在，自己建一个。
+        也可以下载 Release 里的 dsh-tavern-voice-2.6.15.zip，在插件页「上传 ZIP」装。
+     2. 完全退出 DSH（托盘 / 任务管理器里也确认关掉了），再重新打开。
+     3. 左侧栏底部会出现 🔊 酒馆配音；设置页也多一页「设置 → 酒馆配音」。
+        （入口文件 .tavern-entry.mjs / .tavern-status.json 由宿主首次扫描时自动生成，包里不带。）
+
+三、你的数据住在哪（2.6.13 起不在插件文件夹里）
+  data\tavern-voice\ ：config.json（来源、密钥、服务地址、audio.cpp 目录）、cast-bindings.json（角色绑定）、
+  families.user.json（音色模型表）、cast-recommend.json（可选：推荐映射，角色名 → 音色预设名）、
+  lines\（每局台词标注）、assets\（音色素材）。
+  更新插件只换代码，不会动这些。插件目录里的 assets 是指向 data\tavern-voice\assets 的目录链接；
+  第一次启动会把旧位置（插件目录）里的配置、绑定、模型表、标注复制过来，旧文件原样保留。
+  本包故意不带 config.json（里面有你的密钥与本机路径）；你第一次保存时自动生成，没保存前用内置默认值。
+
+四、第一次用之前（在「设置 → 酒馆配音」或 🔊 控制台里配）
+  1. 「来源」选 本地 audio.cpp，服务地址默认 http://127.0.0.1:8080（audio.cpp 默认端口；
+     装在别的端口或别的机器，在控制台「状态」页「服务地址」改完点「保存并测试」）；
+     或选「自定义 API」，填地址 / 密钥 / 模型名三样。
+  2. 「audio.cpp 目录」填你自己 audio.cpp 装在哪（只用来读它自带的模型说明；
+     不填也能跑，插件内置了常见模型表）。用云端 API 可以跳过这条。
+  3. 服务要先起来（audio.cpp 的启动脚本 / 云端 API 可达），再点朗读。
+  4. 打开 🔊 酒馆配音 →「关于与更新」页，有「上手清单」告诉你还差哪步。
+
+五、配声音（两种）
+  · 角色页：给每个角色选一个音色；没配的角色按变量里的性别落到「默认男 / 默认女」。
+  · 克隆：data\tavern-voice\assets\音色\ 里放 <角色名>.wav + 同名 <角色名>.txt（逐字稿，一字不差），
+    或控制台「克隆」页 → 右上角「＋ 添加音频」直接选 wav/mp3/m4a 加到目录里。
+    旁白单独用「旁白.wav」+「旁白.txt」。
+    本包 assets\音色\ 只带一份 README.txt 说明，不带任何示例音频；
+    想克隆哪个角色，自己放音频或在页面里加就行。
+
+六、哪些是包里带的，哪些是跑起来自己生成的
+  【带】插件程序文件（装好后自动加载） / 内置模型能力表 / package.json / README.md /
+        LICENSE / CHANGELOG.md / assets\音色\README.txt（说明） / 本说明
+  【故意不带】config.json（含密钥与本机路径）、.gitignore、.tavern-entry*.mjs、.tavern-status.json
+  【自动生成，不用管】data\tavern-voice\（见第三节）、每局的台词标注、以及酒馆自己建的语音缓存
+
+七、更多
+  功能概览与按钮说明看同目录 README.md；每个版本的更新内容看 CHANGELOG.md 或插件里「关于与更新」页。
