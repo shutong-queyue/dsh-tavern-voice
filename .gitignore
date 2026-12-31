@@ -1,0 +1,24 @@
+# 用户数据不进仓库。插件文件夹里只留代码。
+# 素材走符号链接，指向本机素材盘，绝不能提交。
+assets/*
+!assets/音色/
+assets/音色/*
+!assets/音色/README.txt
+
+node_modules/
+
+# 本机配置：里面有 api.apiKey（云端 TTS 密钥）和本机服务目录。
+# 代码里有 DEFAULT_CONFIG 兜底，仓库不带它也能跑。
+config.json
+
+# 每局的台词标注与诊断（含正文原文）
+lines/*
+!lines/.gitkeep
+
+# 这一局哪个角色用哪个声音（局相关，不是默认值）
+cast-bindings.json
+
+# 临时与备份
+*.tmp
+*.bak
+*.bak-*
